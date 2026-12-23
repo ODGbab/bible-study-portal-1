@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible study team register</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--ink:#181b36;--mute:#626783;--line:#e1e3ef;--main:#33378c;--on:#fff;--gold:#e0a526;--good:#18794e;--bad:#b4303f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+header{background:#24275f;color:#fff;padding:1.4rem 1rem;border-bottom:4px solid var(--gold)}header h1,main{max-width:62rem;margin:auto}h1{font-size:1.4rem}main{padding:1rem}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;min-width:0}
+button{cursor:pointer;font-weight:600}button.p{background:var(--main);color:var(--on);border-color:var(--main)}label{display:grid;gap:.2rem;color:var(--mute);font-size:.85rem}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:.75rem 0;align-items:end}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem;margin:.75rem 0}.num{font-size:1.8rem;font-weight:700}
+.item{display:flex;gap:.75rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}.item>.t{flex:1;min-width:0;overflow-wrap:anywhere}
+.av{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--main);color:var(--on);display:grid;place-items:center;font-weight:700;flex:none}
+input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:var(--main)}.good{color:var(--good)}.bad{color:var(--bad)}.m{color:var(--mute)}
+body.in header{display:none}body.in main{max-width:88rem}nav{background:#17152b;border-radius:18px;padding:.75rem;display:flex;gap:.3rem;overflow-x:auto;margin-bottom:1rem}
+nav b{display:none;color:#fff;font-size:1.1rem;padding:.5rem .8rem 1rem}nav button{background:none;border:0;color:#c5c3dc;text-align:left;white-space:nowrap}nav button.p{background:#6d42d8;color:#fff}
+#v{min-width:0}#v>h2{font-size:1.6rem;margin:.25rem 0}
+@media(min-width:800px){#app.in{display:grid;grid-template-columns:14rem minmax(0,1fr);gap:1.25rem;align-items:start}nav{flex-direction:column;position:sticky;top:1rem;min-height:calc(100vh - 2rem)}nav b{display:block}#out{margin-top:auto}}
+.stat{border-radius:16px;padding:1rem;color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.75rem}.two>.card{margin:0}
+.bars{display:flex;gap:.5rem;height:11rem;align-items:flex-end}.bars>div{flex:1;text-align:center;font-size:.75rem;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.bars i{background:#6d42d8;border-radius:6px 6px 0 0}
+.donut{width:10rem;height:10rem;border-radius:50%;margin:auto;display:grid;place-items:center}.donut span{background:var(--card);width:6.5rem;height:6.5rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:.5rem;white-space:nowrap;text-align:center}td:first-child{text-align:left}.P{background:#18794e22;color:var(--good)}.A{background:#b4303f22;color:var(--bad)}
+.login{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));max-width:52rem;margin:8vh auto;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.hero{background:linear-gradient(150deg,#17152b,#6d42d8);color:#fff;padding:2.5rem;display:flex;flex-direction:column;justify-content:center}.hero h2{font-size:2rem;margin:0}.form{padding:2.5rem;display:grid;gap:.9rem}.form h2{margin:0}.form .p{padding:.8rem}
+.chk{display:flex;gap:.5rem;align-items:center}tr.sec th{background:#6d42d8;color:#fff;text-align:left}.sheet th{background:var(--bg)}.sheet tr.sec th{background:#6d42d8}.sheet td{text-align:left}
+img.av{object-fit:cover}.who{display:flex;gap:.6rem;align-items:center}.tabs{display:flex;overflow-x:auto;gap:2px;border-top:3px solid var(--main);padding-top:2px}.tabs button{border-radius:0 0 10px 10px;white-space:nowrap}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:1.25rem;max-width:22rem}dialog::backdrop{background:#0009}.call{display:inline-block;background:var(--main);color:var(--on);padding:.6rem 1.2rem;border-radius:10px;font-weight:600;text-decoration:none}
+body:has(.login){background:var(--bg) url("wallpaper.jpg") center/cover fixed;min-height:100vh}
+</style></head><body><header><h1>Bible study team portal</h1></header><main><p id="msg" role="status">Loading…</p><div id="app"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),say=(t='')=>$('#msg').textContent=t;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let db,login,members=[],meetings=[],tab='dash',edit=null,date,started=false,q='';
+const hash=async(s)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let depts=['Civil and Environmental Engineering','Electrical and Computer Engineering','Mechanical and Industrial Engineering','Chemical and Bio Engineering','Biomedical Engineering','Software Engineering'];
+const OTHER='Other campus';
+const iso=d=>d.toLocaleDateString('en-CA');
+const parts=d=>Object.fromEntries(new Intl.DateTimeFormat('en-US-u-ca-ethiopic',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d).map(p=>[p.type,p.value]));
+const both=k=>{const d=new Date(k+'T12:00'),e=parts(d);return`${e.month} ${e.day}, ${e.year} E.C. (${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} G.C.)`};
+const nowEC=parseInt(parts(new Date()).year),years=[];for(let y=nowEC;y>=1990;y--)years.push([String(y),`${y} E.C. (${y+7}/${String(y+8).slice(2)} G.C.)`]);
+const fridays=[];{const d=new Date();d.setHours(12);d.setDate(d.getDate()-(d.getDay()+2)%7);for(let i=0;i<104;i++){fridays.push(iso(d));d.setDate(d.getDate()-7)}}date=fridays[0];
+const opts=(list,v,first)=>{const l=list.map(o=>Array.isArray(o)?o:[o,o]);if(v&&!l.some(o=>o[0]===v))l.unshift([v,v]);return`<option value="">${first}</option>`+l.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')};
+const av=x=>String(x.photo||'').startsWith('data:image/')?`<img class="av" alt="" src="${esc(x.photo)}">`:`<span class="av">${esc((x.name||'?')[0].toUpperCase())}</span>`;
+const shrink=async file=>{const i=await createImageBitmap(file),c=document.createElement('canvas'),z=Math.min(i.width,i.height);c.width=c.height=128;c.getContext('2d').drawImage(i,(i.width-z)/2,(i.height-z)/2,z,z,0,0,128,128);return c.toDataURL('image/jpeg',.75)};
+async function run(fn,ok){try{await fn();say(ok)}catch(e){say(e.message||'That did not save. Check your connection.')}}
+let state={},watchers=[],last='';
+let sb;
+const mail=u=>u.trim().toLowerCase()+'@example.com';
+const ok=r=>{if(r.error)throw Error(r.error.message);return r.data};
+async function api(body){
+ sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const session=ok(await sb.auth.getSession()).session;
+ if(!body){if(!session)return{auth:false};return{auth:true,user:session.user.email.split('@')[0],rows:ok(await sb.from('docs').select('*').order('path'))}}
+ const{a,u,p,old,path,data}=body;
+ if(a==='login'){if((await sb.auth.signInWithPassword({email:mail(u),password:p})).error)throw Error('Wrong username or password.')}
+ else if(a==='logout')ok(await sb.auth.signOut());
+ else if(a==='password'){
+  if(p.length<8)throw Error('Use at least 8 characters.');
+  if((await sb.auth.signInWithPassword({email:session.user.email,password:old})).error)throw Error('Current password is wrong.');
+  ok(await sb.auth.updateUser({password:p}));
+ }
+ else if(a==='set')ok(await sb.from('docs').upsert({path,data}));
+ else if(a==='delete')ok(await sb.from('docs').delete().eq('path',path));
+}
+const snap=(path,data)=>({id:path.split('/')[1],exists:data!==undefined,data:()=>data});
+const emit=w=>w.doc?w.cb(snap(w.name,state.rows.find(r=>r.path===w.name)?.data)):w.cb({docs:state.rows.filter(r=>r.path.startsWith(w.name+'/')).map(r=>snap(r.path,r.data))});
+async function load(){state=await api();const now=JSON.stringify(state);if(now!==last){last=now;if(state.auth)watchers.forEach(emit)}}
+const watch1=(name,doc)=>({onSnapshot:cb=>{const w={name,doc,cb};watchers.push(w);emit(w)}});
+db={collection:n=>watch1(n,false),doc:p=>({...watch1(p,true),set:async data=>{await api({a:'set',path:p,data});await load()},delete:async()=>{await api({a:'delete',path:p});await load()}})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)load().catch(()=>say('Could not refresh.'))});
+(async()=>{try{await load();login=state.setup?null:{};if(state.auth){say();start()}else gate()}catch(e){say(e.message||'Cannot reach the server.')}})();
+
+function gate(){
+ say(login?'':'First time here: choose the shared admin username and password.');
+ document.body.classList.add('in');
+ app.innerHTML=`<div class="login"><div class="hero"><h2>Bible study team</h2></div><div class="form"><h2>${login?'Welcome back':'Set up admin login'}</h2>${login?'':'<label>Setup key from config.php<input id="key" type="password"></label>'}<label>Username<input id="u" autocomplete="username"></label><label>Password (8 characters or more)<input id="pw" type="password"></label><label class="chk"><input type="checkbox" id="see"> Show password</label><p id="err" class="bad" role="alert"></p><button class="p" id="go">${login?'Sign in':'Create login'}</button></div></div>`;
+ $('#see').onchange=e=>$('#pw').type=e.target.checked?'text':'password';
+ $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+ $('#go').onclick=async()=>{
+  const u=$('#u').value.trim(),p=$('#pw').value;
+  $('#err').textContent='';
+  try{await api({a:login?'login':'setup',u,p,key:$('#key')?.value});await load();say();start()}
+  catch(e){$('#err').textContent=e.message}
+ };
+}
+function start(){
+ started=true;document.body.classList.add('in');app.classList.add('in');
+ const watch=(name,put)=>db.collection(name).onSnapshot(s=>{put(s.docs.map(d=>({...d.data(),id:d.id})));
+  if(!app.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')draw()},()=>say('Could not load '+name+'.'));
+ db.doc('config/depts').onSnapshot(d=>{if(d.exists){depts=[...d.data().list];if(tab==='set')draw()}},()=>say('Could not load departments.'));
+ watch('members',x=>members=x.sort((a,b)=>a.name.localeCompare(b.name)));
+ watch('meetings',x=>meetings=x.sort((a,b)=>b.id.localeCompare(a.id)));
+ draw();
+}
+function stats(id){
+ const l=meetings.filter(m=>id in m.marks).slice(0,8),n=l.filter(m=>m.marks[id]).length;
+ return{n,of:l.length,state:!l.length?'No record':n/l.length>=.5?'Active':'Inactive'};
+}
+function draw(){
+ app.innerHTML=`<nav><b>Bible study team</b>${[["dash","Dashboard"],['members','Members'],['lead','Leaders'],['att','Friday attendance'],['spon','Graduates'],['set','Settings']].map(([k,v])=>`<button data-t="${k}" class="${tab===k?'p':''}">${v}</button>`).join('')}<button id="out">Sign out</button></nav><section id="v"></section>`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;say();draw()});
+ $('#out').onclick=()=>run(async()=>{await api({a:'logout'});location.reload()});
+ ({dash:drawDash,members:drawMembers,lead:drawLead,att:drawAtt,spon:drawSpon,set:drawSet})[tab]();
+}
+const byBatch=(list,row)=>[...new Set(list.map(x=>x.batch||''))].sort((a,b)=>b.localeCompare(a)).map(k=>{const g=list.filter(x=>(x.batch||'')===k);return`<h3>${k?'Batch '+esc(k)+' E.C.':'No batch set'} (${g.length})</h3>${g.map(row).join('')}`}).join('');
+let round=String(nowEC),adding=false,sheet='All';
+const LEVELS=['Freshman','2nd year','3rd year','4th year','GC'],level=x=>x.year==='1st year'?'Freshman':x.year==='5th year'?'GC':x.year,isGrad=x=>x.year==='Graduated';
+const short=k=>{const d=new Date(k+'T12:00'),e=parts(d);return`${e.month} ${e.day}<br><small class="m">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})} G.C.</small>`};
+function drawDash(){
+ const n=members.length,act=members.filter(x=>stats(x.id).state==='Active').length,ina=members.filter(x=>stats(x.id).state==='Inactive').length,grads=members.filter(x=>isGrad(x)),pct=n?Math.round(act/n*100):0;
+ const last=meetings.slice(0,8).reverse().map(m=>({k:m.id,c:members.filter(x=>m.marks[x.id]).length})),max=Math.max(1,...last.map(x=>x.c));
+ const rows=(l,sub,empty)=>l.map(x=>`<div class="item">${av(x)}<div class="t"><b>${esc(x.name)}</b><div class="m">${esc(sub(x))}</div></div></div>`).join('')||`<p class="m">${empty}</p>`;
+ $('#v').innerHTML=`<h2>Dashboard</h2><p class="m">${esc(both(iso(new Date())))}</p>
+ <div class="g">${[['Members',n,'#2563c9'],['Active',act,'#15803d'],['Graduates',grads.length,'#a15c00'],['Leaders',members.filter(x=>x.role).length,'#7c3aed']].map(([l,v,c])=>`<div class="stat" style="background:${c}">${l}<div class="num">${v}</div></div>`).join('')}</div>
+ <div class="two"><div class="card"><h3>Friday attendance</h3>${last.length?`<div class="bars">${last.map(x=>`<div>${x.c}<i style="height:${x.c/max*70}%"></i>${short(x.k)}</div>`).join('')}</div>`:'<p class="m">Save your first Friday to see the chart.</p>'}</div>
+ <div class="card"><h3>Active members</h3><div class="donut" style="background:conic-gradient(#22a55a 0 ${pct}%,var(--line) 0)"><span>${pct}%</span></div><p class="m">${act} active, ${ina} inactive, ${n-act-ina} with no record</p></div>
+ <div class="card"><h3>Leaders</h3>${rows(members.filter(x=>x.role),x=>x.role,'No leaders yet.')}</div></div>`;
+}
+const tel=x=>x.phone?`<button data-tel="${esc(x.id)}">📞 ${esc(x.phone)}</button>`:'';
+function pop(html){const d=document.createElement('dialog');d.innerHTML=html+'<button data-x>Cancel</button>';document.body.append(d);d.onclose=()=>d.remove();d.querySelector('[data-x]').onclick=()=>d.close();d.showModal();return d}
+function remove(id){
+ const x=members.find(y=>y.id===id);if(!x)return;
+ const d=pop(`<h3>Are you sure?</h3><p>Remove <b>${esc(x.name)}</b>? This cannot be undone.</p><button class="p" data-ok>Yes, remove</button> `);
+ d.querySelector('[data-ok]').onclick=()=>{d.close();run(async()=>{await db.doc('members/'+id).delete();edit=null;adding=false;draw()},'Member removed.')};
+}
+const acts=x=>`<button data-e="${esc(x.id)}">Edit</button> <button data-del="${esc(x.id)}" class="bad">Remove</button>`;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-tel],[data-del],[data-e]');if(!b)return;
+ if(b.dataset.del)return remove(b.dataset.del);
+ if(b.dataset.e){edit=b.dataset.e;tab='members';draw();scrollTo(0,0);$('#fm').scrollIntoView();return}
+ const x=members.find(y=>y.id===b.dataset.tel),num=x.phone.replace(/[^\d+]/g,'');
+ const d=pop(`<h3>${esc(x.name)}</h3><p>${esc(x.phone)}</p><a class="call" href="tel:${num}">Call</a> <button data-cp>Copy number</button> `);
+ d.querySelector('[data-cp]').onclick=async e=>{try{await navigator.clipboard.writeText(num);e.target.textContent='Copied'}catch{e.target.textContent='Press and hold the number to copy'}};
+});
+function drawSpon(){
+ const grads=members.filter(x=>isGrad(x)),done=grads.filter(x=>x.calls?.[round]).length;
+ $('#v').innerHTML=`<h2>Graduates</h2><div class="card"><div class="g"><label>Calling year<select id="ry">${years.map(([v,l])=>`<option value="${v}" ${v===round?'selected':''}>${l}</option>`).join('')}</select></label><div><div class="num">${done} of ${grads.length}</div>graduates called</div></div><label style="display:flex;align-items:center;gap:.5rem"><input type="checkbox" id="left"> Show only those not called yet</label></div><div class="card" id="sl"></div>`;
+ const list=()=>{
+  $('#sl').innerHTML=byBatch(grads.filter(x=>!$('#left').checked||!x.calls?.[round]),x=>{const c=x.calls?.[round];return`<div class="item"><input type="checkbox" data-c="${esc(x.id)}" aria-label="Called ${esc(x.name)}" ${c?'checked':''}><div class="t"><b>${esc(x.name)}</b><div class="m">${esc(x.dept)}</div>${tel(x)} ${acts(x)}${c?`<div class="good">Called ${esc(both(c))}</div>`:''}</div></div>`})||'<p>No one to show. Graduates appear here once their year of study is set to Graduated.</p>';
+  $('#sl').querySelectorAll('[data-c]').forEach(b=>b.onchange=()=>{
+   const{id,...d}=members.find(x=>x.id===b.dataset.c),calls={...d.calls};
+   if(b.checked)calls[round]=iso(new Date());else delete calls[round];
+   run(async()=>{await db.doc('members/'+id).set({...d,calls});draw()},'Call list saved.');
+  });
+ };
+ list();$('#left').onchange=list;$('#ry').onchange=e=>{round=e.target.value;drawSpon()};
+}
+function drawMembers(){
+ const m=members.find(x=>x.id===edit)||{};if(m.year)m.year=level(m);const sel=(k,label,list)=>`<label>${label}<select id="f_${k}">${opts(list,m[k],'Choose')}</select></label>`,txt=(k,label,type)=>`<label>${label}<input id="f_${k}" type="${type}" value="${esc(m[k])}"></label>`;
+ const active=members.filter(x=>stats(x.id).state==='Active').length;
+ $('#v').innerHTML=`<div class="g">${[['Members',members.length],['Active',active],['Leaders',members.filter(x=>x.role).length]].map(([l,n])=>`<div class="card"><div class="num">${n}</div>${l}</div>`).join('')}</div>
+ <div class="row"><button class="p" id="new">Add member</button></div><div class="card" id="fm" ${adding||m.id?'':'hidden'}><h2>${m.id?'Edit member':'New member'}</h2><div class="g"><label>Photo (optional)<input id="ph" type="file" accept="image/*"></label>${txt('name','Full name','text')}${txt('phone','Phone','tel')}${sel('dept','Department',[...depts,OTHER])}${txt('campus','Campus name (only for other campus)','text')}${sel('batch','Batch (entry year)',years)}${sel('year','Year of study',[...LEVELS,'Graduated'])}${sel('grad','Graduation year (does not mark as graduated)',years)}</div>
+ <div class="row"><button class="p" id="save">${m.id?'Save changes':'Add member'}</button><button id="cancel">Cancel</button>${m.id?'<button id="del" class="bad">Delete member</button>':''}</div></div>
+ <div class="card"><div class="g"><input id="q" type="search" placeholder="Search by name or phone" aria-label="Search" value="${esc(q)}"><select id="fd" aria-label="Filter by department">${opts([...depts,OTHER],'','All departments')}</select><select id="fb" aria-label="Filter by batch">${opts(years,'','All batches')}</select></div><div id="list"></div></div>`;
+ const list=()=>{
+  const d=$('#fd').value,r=members.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q.toLowerCase())&&(!d||x.dept===d)&&(!$('#fb').value||x.batch===$('#fb').value));
+  const rest=r.filter(x=>!isGrad(x)),pick=l=>rest.filter(x=>l==='All'?true:l==='Year not set'?!LEVELS.includes(level(x)):level(x)===l);
+  const tabs=['All',...LEVELS,...(pick('Year not set').length?['Year not set']:[])],g=pick(sheet);
+  $('#list').innerHTML=`<div class="scroll"><table class="sheet"><tr>${['No.','Full name','Actions','Phone','Department','Year','Batch','Role','Attendance'].map(h=>`<th>${h}</th>`).join('')}</tr>${g.map((x,i)=>{const t=stats(x.id);return`<tr><td>${i+1}</td><td><span class="who">${av(x)}<b>${esc(x.name)}</b></span></td><td>${acts(x)}</td><td>${tel(x)}</td>${[x.dept===OTHER&&x.campus?x.campus:x.dept,level(x),x.batch,x.role].map(v=>`<td>${esc(v)}</td>`).join('')}<td class="${t.state==='Active'?'P':t.of?'A':''}">${t.state} ${t.of?t.n+'/'+t.of:''}</td></tr>`}).join('')||`<tr><td colspan="9">No students to show here. Press Add member to add one.</td></tr>`}</table></div><div class="tabs">${tabs.map(l=>`<button data-s="${l}" class="${l===sheet?'p':''}">${l} (${pick(l).length})</button>`).join('')}</div>`;
+  $('#list').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sheet=b.dataset.s;list()});
+ };
+ $('#new').onclick=()=>{edit=null;adding=true;draw()};
+ list();$('#q').oninput=e=>{q=e.target.value;list()};$('#fd').onchange=$('#fb').onchange=list;
+ $('#save').onclick=()=>{
+  const d={role:m.role||'',calls:{...m.calls},photo:m.photo||''};['name','phone','dept','campus','batch','year','grad'].forEach(k=>d[k]=$('#f_'+k).value.trim());
+  if(!d.name||!d.year||(!d.dept&&d.year!=='Freshman'))return say('Enter the name, year of study and department. Freshmen can skip the department.');
+  run(async()=>{const file=$('#ph').files[0];if(file)d.photo=await shrink(file);await db.doc('members/'+(edit||crypto.randomUUID())).set(d);edit=null;adding=false;draw()},'Member saved.');
+ };
+ $('#cancel').onclick=()=>{edit=null;adding=false;draw()};
+ if(m.id){
+  $('#del').onclick=()=>remove(m.id)}
+}
+function drawLead(){
+ $('#v').innerHTML=`<div class="card"><h2>Assign a leader</h2><div class="g"><label>Member<select id="lm">${opts(members.map(x=>[x.id,x.name]),'','Choose')}</select></label><label>Role<input id="lr" placeholder="e.g. Coordinator"></label><button class="p" id="la">Assign role</button></div></div>
+ <div class="card">${members.filter(x=>x.role).map(x=>`<div class="item">${av(x)}<div class="t"><b>${esc(x.name)}</b><div class="m">${esc(x.role)}</div></div><button data-r="${esc(x.id)}">Remove role</button></div>`).join('')||'<p>No leaders yet.</p>'}</div>`;
+ const set=(id,role,ok)=>{const{id:_,...d}=members.find(x=>x.id===id);run(async()=>{await db.doc('members/'+id).set({...d,role});draw()},ok)};
+ $('#la').onclick=()=>{const id=$('#lm').value,r=$('#lr').value.trim();if(!id||!r)return say('Choose a member and type the role.');set(id,r,'Role assigned.')};
+ app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const d=pop('<h3>Are you sure you want to remove this role?</h3><button class="p" data-ok>Yes, remove</button> ');d.querySelector('[data-ok]').onclick=()=>{d.close();set(b.dataset.r,'','Role removed.')}});
+}
+function drawAtt(){
+ const saved=meetings.find(x=>x.id===date)?.marks||{};
+ $('#v').innerHTML=`<div class="card"><div class="g"><label>Friday<select id="d">${fridays.map(k=>`<option value="${k}" ${k===date?'selected':''}>${both(k)}</option>`).join('')}</select></label><button class="p" id="sa">Save attendance</button></div><p class="m">Tick everyone who came. Active means present at half or more of the last 8 recorded Fridays.</p>
+ ${members.map(x=>`<div class="item"><input type="checkbox" aria-label="${esc(x.name)}" data-id="${esc(x.id)}" ${saved[x.id]?'checked':''}>${av(x)}<div class="t">${esc(x.name)}<div class="m">${esc(x.dept)}</div></div></div>`).join('')}</div>`;
+ const col=meetings.slice(0,8).reverse();
+ $('#v').insertAdjacentHTML('beforeend',`<div class="card"><h3>Register, last 8 Fridays</h3><div class="scroll"><table><tr><th>Member</th>${col.map(m=>`<th>${short(m.id)}</th>`).join('')}</tr>${members.map(x=>`<tr><td>${esc(x.name)}</td>${col.map(m=>x.id in m.marks?(m.marks[x.id]?'<td class="P">Present</td>':'<td class="A">Absent</td>'):'<td></td>').join('')}</tr>`).join('')}</table></div></div>`);
+ $('#d').onchange=e=>{date=e.target.value;drawAtt()};
+ $('#sa').onclick=()=>{
+  if(!date||!members.length)return say('Choose a date and add members first.');
+  const marks={...saved};app.querySelectorAll('[data-id]').forEach(c=>marks[c.dataset.id]=c.checked);
+  run(()=>db.doc('meetings/'+date).set({marks}),'Attendance saved.');
+ };
+}
+function drawSet(){
+ $('#v').innerHTML=`<div class="card"><h2>Login</h2><div class="g"><input id="nu" readonly aria-label="New username" value="${esc(state.user)}"><input id="op" type="password" placeholder="Current password"><input id="np" type="password" placeholder="New password"><button class="p" id="ch">Change login</button></div></div><div class="card"><h2>Departments</h2><p class="m">${depts.map(esc).join(', ')}</p><div class="g"><input id="nd" placeholder="New department" aria-label="New department"><button id="ad">Add department</button></div></div>`;
+ $('#ad').onclick=()=>{const n=$('#nd').value.trim();if(n&&!depts.includes(n))run(async()=>{const list=[...depts,n];await db.doc('config/depts').set({list});depts=list;draw()},'Department added.')};
+ $('#ch').onclick=()=>run(async()=>{await api({a:'password',u:$('#nu').value.trim(),p:$('#np').value,old:$('#op').value});await load();draw()},'Login changed. Tell the other admins.');
+}
+</script></body></html>
