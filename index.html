@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bible study team register</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap">
 <style>
 :root{--bg:#f4f5fa;--card:#fff;--ink:#181b36;--mute:#626783;--line:#e1e3ef;--main:#33378c;--on:#fff;--gold:#e0a526;--good:#18794e;--bad:#b4303f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:.95rem/1.6 Inter,"Noto Sans Ethiopic",system-ui,sans-serif}
 header{background:#24275f;color:#fff;padding:1.4rem 1rem;border-bottom:4px solid var(--gold)}header h1,main{max-width:62rem;margin:auto}h1{font-size:1.4rem}main{padding:1rem}
 input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;min-width:0}
 button{cursor:pointer;font-weight:600}button.p{background:var(--main);color:var(--on);border-color:var(--main)}label{display:grid;gap:.2rem;color:var(--mute);font-size:.85rem}
@@ -44,6 +44,10 @@ dialog.prof{padding:0;max-width:34rem;width:94%}.cover{height:8rem;background:li
 .body>.av,.big .av{width:8rem;height:8rem;font-size:2.5rem}.body>.av{margin:-4rem auto .5rem;border:4px solid var(--card)}.big{display:grid;justify-items:center;gap:.5rem}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.5rem;text-align:left;margin:1rem 0}.info div{border:1px solid var(--line);border-radius:10px;padding:.5rem .75rem;overflow-wrap:anywhere}.info small{display:block;color:var(--mute)}
 .dots span{display:inline-block;padding:.2rem .5rem;border-radius:6px;margin:2px;font-size:.75rem}
+.card{padding:1.25rem 1.5rem;margin:1rem 0}.item{gap:1rem;padding:.9rem 0;min-height:4rem;flex-wrap:wrap}.item>.t{min-width:10rem}td,th{padding:.75rem 1rem}
+nav{padding:.75rem}nav button{padding:.65rem .75rem}nav small{color:#8b88a8;padding:.75rem .75rem .25rem}
+@media(max-width:799px){nav small{display:none}}
+@media(min-width:800px){#burger{align-self:flex-start}body.mini #app.in{grid-template-columns:4.5rem minmax(0,1fr)}body.mini nav span,body.mini nav small{display:none}}
 </style></head><body><header><h1>Bible study team portal</h1></header><main><p id="msg" role="status">Loading…</p><div id="app"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
@@ -65,14 +69,19 @@ const shrink=async file=>{const i=await createImageBitmap(file),c=document.creat
 async function run(fn,ok){try{await fn();say(ok)}catch(e){say(e.message||'That did not save. Check your connection.')}}
 let state={},watchers=[],last='';
 let sb;
-const mail=u=>u.trim().toLowerCase()+'@example.com';
+const mail=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@example.com'};
 const ok=r=>{if(r.error)throw Error(r.error.message);return r.data};
 async function api(body){
  sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  const session=ok(await sb.auth.getSession()).session;
- if(!body){if(!session)return{auth:false};return{auth:true,user:session.user.email.split('@')[0],rows:ok(await sb.from('docs').select('*').order('path'))}}
+ if(!body){if(!session)return{auth:false};
+  const me=ok(await sb.from('admins').select('*').eq('id',session.user.id).maybeSingle());
+  if(!me||!['admin','super'].includes(me.role))return{auth:false,pending:true};
+  ok(await sb.rpc('ping'));
+  return{auth:true,user:session.user.email,id:me.id,role:me.role,rows:ok(await sb.from('docs').select('*').order('path'))}}
  const{a,u,p,old,path,data}=body;
  if(a==='login'){if((await sb.auth.signInWithPassword({email:mail(u),password:p})).error)throw Error('Wrong username or password.')}
+ else if(a==='signup'){const r=ok(await sb.auth.signUp({email:mail(u),password:p,options:{data:{name:body.name}}}));if(!r.session)throw Error('Account made. Confirm your email, then sign in.')}
  else if(a==='logout')ok(await sb.auth.signOut());
  else if(a==='password'){
   if(p.length<8)throw Error('Use at least 8 characters.');
@@ -91,17 +100,19 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)l
 (async()=>{try{await load();login=state.setup?null:{};if(state.auth){say();start()}else gate()}catch(e){say(e.message||'Cannot reach the server.')}})();
 
 function gate(){
- say(login?'':'First time here: choose the shared admin username and password.');
- document.body.classList.add('in');
- app.innerHTML=`<div class="login"><div class="hero"><h2>Bible study team</h2></div><div class="form"><h2>${login?'Welcome back':'Set up admin login'}</h2>${login?'':'<label>Setup key from config.php<input id="key" type="password"></label>'}<label>Username<input id="u" autocomplete="username"></label><label>Password (8 characters or more)<input id="pw" type="password"></label><label class="chk"><input type="checkbox" id="see"> Show password</label><p id="err" class="bad" role="alert"></p><button class="p" id="go">${login?'Sign in':'Create login'}</button></div></div>`;
+ say();document.body.classList.add('in');
+ if(state.pending){app.innerHTML=`<div class="login"><div class="form"><h2>Waiting for approval</h2><p>Ask the upper admin to approve your account, then press Check again.</p><button class="p" id="again">Check again</button><button id="leave">Sign out</button></div></div>`;
+  $('#again').onclick=()=>location.reload();$('#leave').onclick=()=>run(async()=>{await api({a:'logout'});location.reload()});return}
+ app.innerHTML=`<div class="login"><div class="hero"><h2>Bible study team</h2></div><div class="form"><h2>Sign in</h2><label>Email<input id="u" autocomplete="username"></label><label>Password (8 characters or more)<input id="pw" type="password"></label><label class="chk"><input type="checkbox" id="see"> Show password</label><label>Your name (new accounts only)<input id="nm"></label><p id="err" class="bad" role="alert"></p><button class="p" id="go">Sign in</button><button id="mk">Create my account</button></div></div>`;
  $('#see').onchange=e=>$('#pw').type=e.target.checked?'text':'password';
- $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
- $('#go').onclick=async()=>{
-  const u=$('#u').value.trim(),p=$('#pw').value;
-  $('#err').textContent='';
-  try{await api({a:login?'login':'setup',u,p,key:$('#key')?.value});await load();say();start()}
-  catch(e){$('#err').textContent=e.message}
+ const send=async a=>{
+  const u=$('#u').value.trim(),p=$('#pw').value,name=$('#nm').value.trim(),err=t=>{$('#err').textContent=t};
+  if(!u||!p)return err('Enter your email and password.');
+  if(a==='signup'&&(!name||!u.includes('@')||p.length<8))return err('Enter your name, a real email and at least 8 characters.');
+  err('');
+  try{await api({a,u,p,name});await load();if(state.auth)start();else gate()}catch(e){err(e.message)}
  };
+ $('#go').onclick=()=>send('login');$('#mk').onclick=()=>send('signup');$('#pw').onkeydown=e=>{if(e.key==='Enter')send('login')};
 }
 function start(){
  started=true;document.body.classList.add('in');app.classList.add('in');
@@ -117,12 +128,14 @@ function stats(id){
  return{n,of:l.length,state:!l.length?'No record':n/l.length>=.5?'Active':'Inactive'};
 }
 function draw(){
- app.innerHTML=`<nav><b>Bible study team</b>${[["dash","Dashboard"],['members','Members'],['lead','Leaders'],['att','Friday attendance'],['spon','Graduates'],['set','Settings']].map(([k,v])=>`<button data-t="${k}" class="${tab===k?'p':''}">${v}</button>`).join('')}<button id="out">Sign out</button></nav><div class="col"><header class="top"><b>Bible study team portal</b><input id="find" list="names" placeholder="Search a member to open their profile" aria-label="Find member"><datalist id="names">${members.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><button id="theme">🌓 Theme</button></header><section id="v"></section><footer>Bible study team, Addis Ababa University engineering<br>${esc(both(iso(new Date())))}</footer></div>`;
+ app.innerHTML=`<nav><button id="burger" aria-label="Shrink or open menu">☰</button>${[['Team'],['dash','Dashboard','🏠'],['members','Members','👤'],['lead','Leaders','⭐'],['att','Friday attendance','📅'],['spon','Graduates','🎓'],['Manage'],['admins','Admins','🔒'],['set','Settings','⚙️']].map(([k,v,i])=>v?`<button data-t="${k}" title="${v}" class="${tab===k?'p':''}">${i} <span>${v}</span></button>`:`<small>${k}</small>`).join('')}<button id="out" title="Sign out">🚪 <span>Sign out</span></button></nav><div class="col"><header class="top"><b>Bible study team portal</b><input id="find" list="names" placeholder="Search a member to open their profile" aria-label="Find member"><datalist id="names">${members.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><span><button id="small" aria-label="Smaller text">A−</button> <button id="big" aria-label="Bigger text">A+</button> <button id="theme">🌓 Light / Night</button></span></header><section id="v"></section><footer>Bible study team, Addis Ababa University engineering<br>${esc(both(iso(new Date())))}</footer></div>`;
  $('#find').onchange=e=>{const x=members.find(y=>y.name===e.target.value);if(x){e.target.value='';profile(x.id)}};
+ $('#small').onclick=()=>zoom(-1);$('#big').onclick=()=>zoom(1);
+ $('#burger').onclick=()=>{const m=document.body.classList.toggle('mini');try{localStorage.setItem('mini',m?'1':'')}catch{}};
  $('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch{}};
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;say();draw()});
  $('#out').onclick=()=>run(async()=>{await api({a:'logout'});location.reload()});
- ({dash:drawDash,members:drawMembers,lead:drawLead,att:drawAtt,spon:drawSpon,set:drawSet})[tab]();
+ ({dash:drawDash,members:drawMembers,lead:drawLead,att:drawAtt,spon:drawSpon,admins:drawAdmins,set:drawSet})[tab]();
 }
 const byBatch=(list,row)=>[...new Set(list.map(x=>x.batch||''))].sort((a,b)=>b.localeCompare(a)).map(k=>{const g=list.filter(x=>(x.batch||'')===k);return`<h3>${k?'Batch '+esc(k)+' E.C.':'No batch set'} (${g.length})</h3>${g.map(row).join('')}`}).join('');
 let round=String(nowEC),adding=false,sheet='All';
@@ -157,6 +170,18 @@ document.addEventListener('click',e=>{
  d.querySelector('[data-cp]').onclick=async e=>{try{await navigator.clipboard.writeText(num);e.target.textContent='Copied'}catch{e.target.textContent='Press and hold the number to copy'}};
 });
 try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}
+let size=100;
+function zoom(step){size=Math.min(140,Math.max(85,size+step*10));document.documentElement.style.fontSize=size+'%';try{localStorage.setItem('size',size)}catch{}}
+try{size=+localStorage.getItem('size')||100;zoom(0);if(localStorage.getItem('mini'))document.body.classList.add('mini')}catch{}
+setInterval(()=>{if(started&&!document.hidden){api().then(x=>{if(!x.auth)location.reload();else if(tab==='admins')drawAdmins()}).catch(()=>{})}},60000);
+async function drawAdmins(){
+ let list;try{list=ok(await sb.from('admins').select('*').order('name'))}catch(e){return say(e.message)}
+ if(tab!=='admins')return;
+ const boss=state.role==='super',btn=(x,a,t)=>`<button data-m="${a}" data-id="${esc(x.id)}">${t}</button>`;
+ $('#v').innerHTML=`<h2>Admins</h2><div class="card">${list.map(x=>`<div class="item">${av(x)}<div class="t"><b>${esc(x.name)}</b><div class="m">${esc(x.email)}, ${{super:'upper admin',admin:'admin',pending:'waiting for approval',removed:'removed'}[x.role]}</div><div class="${Date.now()-Date.parse(x.seen)<150000?'good':'m'}">${Date.now()-Date.parse(x.seen)<150000?'Online':x.seen?'Last seen '+esc(new Date(x.seen).toLocaleString('en-GB')):''}</div></div>${boss&&x.role!=='super'?(x.role==='admin'?btn(x,'handover','Make upper admin')+btn(x,'remove','Remove'):btn(x,'approve','Approve')+(x.role==='pending'?btn(x,'remove','Reject'):'')):''}</div>`).join('')}</div>`;
+ $('#v').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const d=pop(`<h3>Are you sure?</h3><p>${esc(b.textContent)}: ${esc(list.find(x=>x.id===b.dataset.id).name)}</p><button class="p" data-ok>Yes</button> `);
+  d.querySelector('[data-ok]').onclick=()=>{d.close();run(async()=>{ok(await sb.rpc('manage',{target:b.dataset.id,action:b.dataset.m}));await load();draw()},'Done.')}});
+}
 function profile(id){
  const x=members.find(y=>y.id===id);if(!x)return;const t=stats(id);
  const info=[['Phone',x.phone],['Email',x.email],['Telegram',x.telegram],['Department',x.dept===OTHER&&x.campus?x.campus:x.dept],['Year of study',level(x)],['Batch',x.batch&&x.batch+' E.C.'],['Graduation year',x.grad&&x.grad+' E.C.'],['Home town',x.hometown],['Attendance',t.state+(t.of?` (${t.n} of ${t.of})`:'')]].filter(i=>i[1]);
