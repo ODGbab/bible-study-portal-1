@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bible study team register</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Jost:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;700&display=swap">
 <style>
 :root{--bg:#f4f5fa;--card:#fff;--ink:#181b36;--mute:#626783;--line:#e1e3ef;--main:#33378c;--on:#fff;--gold:#e0a526;--good:#18794e;--bad:#b4303f;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#10122a;--card:#1a1d3b;--ink:#eef0fb;--mute:#a5a9c8;--line:#30345c;--main:#a7abff;--on:#10122a;--good:#6fd3a0;--bad:#ff929b;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:.95rem/1.6 Inter,"Noto Sans Ethiopic",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:.95rem/1.6 Archivo,"Noto Sans Ethiopic",system-ui,sans-serif}
 header{background:#24275f;color:#fff;padding:1.4rem 1rem;border-bottom:4px solid var(--gold)}header h1,main{max-width:62rem;margin:auto}h1{font-size:1.4rem}main{padding:1rem}
 input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;min-width:0}
 button{cursor:pointer;font-weight:600}button.p{background:var(--main);color:var(--on);border-color:var(--main)}label{display:grid;gap:.2rem;color:var(--mute);font-size:.85rem}
@@ -57,6 +57,17 @@ table.mt{table-layout:fixed}.mt td,.mt th{border:0;border-top:1px solid var(--li
 .mt [data-tel]{border:0;background:none;padding:0;color:var(--mute);font-weight:400}.ib{width:2.3rem;height:2.3rem;padding:0;background:none}
 .av{background:#5b9be826;color:var(--main)}
 @media(max-width:600px){main{padding:.5rem}.mt td,.mt th{padding:.75rem .5rem}.mt th:last-child{width:6rem}.mt .av{display:none}.ib{width:2.1rem}}
+:root[data-theme=dark]{--bg:#000;--card:#000;--ink:#f4f4f4;--mute:#8e8e8e;--line:#262626;--main:#f4f4f4;--on:#000}
+:root[data-theme=light]{--bg:#fff;--card:#fff;--ink:#111;--mute:#666;--line:#e4e4e4;--main:#111;--on:#fff}
+h2,.num{font-family:Jost,"Noto Sans Ethiopic",sans-serif;font-weight:400}#v>h2,.head h2{font-size:2.4rem}
+nav{border-radius:0;border-width:0 1px 0 0}nav button.p{background:#8883;color:var(--ink);border:1px solid var(--line)}
+.seg{display:flex;gap:2px;margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:2px}.seg button{flex:1}#out{margin-top:0}body.mini .seg{flex-direction:column}
+.kpi{margin:0;color:var(--mute);border-radius:10px}.kpi .num{color:var(--ink);font-size:2.4rem}.prog{height:4px;background:var(--line);margin:.25rem 0}.prog i{display:block;height:100%;background:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;padding:1.25rem}.cap{display:block;padding:.75rem 1.25rem;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+table.mt{table-layout:auto;min-width:52rem}.mt th:last-child{width:auto}.mt .av{display:grid;border-radius:8px}.pill{background:#8883;border-radius:99px;padding:.2rem .7rem;font-size:.75rem}
+.stack{display:flex;gap:.75rem;min-width:36rem;padding-top:1rem}.stack>div{flex:1;text-align:center;font-size:.75rem;color:var(--mute)}.bar{height:11rem;background:#8882;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:.4rem}
+.p1{background:#12b76a}.e1{background:#f79009}.a1{background:#7a271a}.key{color:var(--mute);font-size:.8rem}.key i{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin:0 .3rem 0 .8rem}
+.pea button{font-size:.8rem;padding:.35rem .6rem}.pea .P{background:#12b76a;color:#000}.pea .E,.E{background:#f7900933;color:#f79009}.pea .A{background:#7a271a;color:#fff}td.P{background:#12b76a22}td.A{background:#b4303f22}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 </head><body><header><h1>Bible study team portal</h1></header><main><p id="msg" role="status">Loading…</p><div id="app"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -134,15 +145,16 @@ function start(){
  draw();
 }
 function stats(id){
- const l=meetings.filter(m=>id in m.marks).slice(0,8),n=l.filter(m=>m.marks[id]).length;
+ const l=meetings.filter(m=>id in m.marks&&m.marks[id]!=='E').slice(0,8),n=l.filter(m=>m.marks[id]===true).length;
  return{n,of:l.length,state:!l.length?'No record':n/l.length>=.5?'Active':'Inactive'};
 }
+const mark=v=>v===true?['P','Present']:v==='E'?['E','Excused']:['A','Absent'];
 function draw(){
- app.innerHTML=`<nav><button id="burger" aria-label="Shrink or open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>${[['Team'],['dash','Dashboard','layout-dashboard'],['members','Members','users'],['lead','Leaders','award'],['att','Friday attendance','calendar-check'],['spon','Graduates','school'],['Manage'],['admins','Admins','shield-lock'],['set','Settings','settings']].map(([k,v,i])=>v?`<button data-t="${k}" title="${v}" class="${tab===k?'p':''}"><i class="ti ti-${i}" aria-hidden="true"></i> <span>${v}</span></button>`:`<small>${k}</small>`).join('')}<button id="out" title="Sign out"><i class="ti ti-logout" aria-hidden="true"></i> <span>Sign out</span></button></nav><div class="col"><header class="top"><b>Bible study team portal</b><input id="find" list="names" placeholder="Search a member to open their profile" aria-label="Find member"><datalist id="names">${members.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><span><button id="small" aria-label="Smaller text">A−</button> <button id="big" aria-label="Bigger text">A+</button> <button id="theme"><i class="ti ti-sun-moon" aria-hidden="true"></i> Light / Night</button></span></header><section id="v"></section><footer>Bible study team, Addis Ababa University engineering<br>${esc(both(iso(new Date())))}</footer></div>`;
+ app.innerHTML=`<nav><button id="burger" aria-label="Shrink or open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>${[['Team'],['dash','Dashboard','layout-dashboard'],['members','Members','users'],['lead','Leaders','award'],['att','Friday attendance','calendar-check'],['spon','Graduates','school'],['Manage'],['admins','Admins','shield-lock'],['set','Settings','settings']].map(([k,v,i])=>v?`<button data-t="${k}" title="${v}" class="${tab===k?'p':''}"><i class="ti ti-${i}" aria-hidden="true"></i> <span>${v}</span></button>`:`<small>${k}</small>`).join('')}<div class="seg"><button data-th="light"><i class="ti ti-sun" aria-hidden="true"></i> <span>Light</span></button><button data-th="dark"><i class="ti ti-moon" aria-hidden="true"></i> <span>Dark</span></button></div><button id="out" title="Sign out"><i class="ti ti-logout" aria-hidden="true"></i> <span>Sign out</span></button></nav><div class="col"><header class="top"><b>Bible study team portal</b><input id="find" list="names" placeholder="Search a member to open their profile" aria-label="Find member"><datalist id="names">${members.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><span><button id="small" aria-label="Smaller text">A−</button> <button id="big" aria-label="Bigger text">A+</button> </span></header><section id="v"></section><footer>Bible study team, Addis Ababa University engineering<br>${esc(both(iso(new Date())))}</footer></div>`;
  $('#find').onchange=e=>{const x=members.find(y=>y.name===e.target.value);if(x){e.target.value='';profile(x.id)}};
  $('#small').onclick=()=>zoom(-1);$('#big').onclick=()=>zoom(1);
  $('#burger').onclick=()=>{const m=document.body.classList.toggle('mini');try{localStorage.setItem('mini',m?'1':'')}catch{}};
- $('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch{}};
+ app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;try{localStorage.setItem('theme',b.dataset.th)}catch{}});
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;say();draw()});
  $('#out').onclick=()=>run(async()=>{await api({a:'logout'});location.reload()});
  ({dash:drawDash,members:drawMembers,lead:drawLead,att:drawAtt,spon:drawSpon,admins:drawAdmins,set:drawSet})[tab]();
@@ -152,14 +164,15 @@ let round=String(nowEC),adding=false,sheet='All';
 const LEVELS=['Freshman','2nd year','3rd year','4th year','GC'],level=x=>x.year==='1st year'?'Freshman':x.year==='5th year'?'GC':x.year,isGrad=x=>x.year==='Graduated';
 const short=k=>{const d=new Date(k+'T12:00'),e=parts(d);return`${e.month} ${e.day}<br><small class="m">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})} G.C.</small>`};
 function drawDash(){
- const n=members.length,act=members.filter(x=>stats(x.id).state==='Active').length,ina=members.filter(x=>stats(x.id).state==='Inactive').length,grads=members.filter(x=>isGrad(x)),pct=n?Math.round(act/n*100):0;
- const last=meetings.slice(0,8).reverse().map(m=>({k:m.id,c:members.filter(x=>m.marks[x.id]).length})),max=Math.max(1,...last.map(x=>x.c));
- const rows=(l,sub,empty)=>l.map(x=>`<div class="item" data-p="${esc(x.id)}">${av(x)}<div class="t"><b>${esc(x.name)}</b><div class="m">${esc(sub(x))}</div></div></div>`).join('')||`<p class="m">${empty}</p>`;
- $('#v').innerHTML=`<h2>Dashboard</h2><p class="m">${esc(both(iso(new Date())))}</p>
- <div class="g">${[['Members',n,'#2563c9'],['Active',act,'#15803d'],['Graduates',grads.length,'#a15c00'],['Leaders',members.filter(x=>x.role).length,'#7c3aed']].map(([l,v,c])=>`<div class="stat" style="--c:${c}">${l}<div class="num">${v}</div></div>`).join('')}</div>
- <div class="two"><div class="card"><h3>Friday attendance</h3>${last.length?`<svg class="chart" viewBox="0 0 400 180" role="img" aria-label="People present on recent Fridays">${(()=>{const p=last.map((x,i)=>[last.length>1?30+i*340/(last.length-1):200,140-x.c/max*110]),l=p.map(q=>q.join()).join(' ');return`<polygon points="${p[0][0]},140 ${l} ${p[p.length-1][0]},140" fill="#7c6cf533"/><polyline points="${l}" fill="none" stroke="#7c6cf5" stroke-width="3"/>`+p.map(([X,Y],i)=>`<circle cx="${X}" cy="${Y}" r="4" fill="#d667b5"/><text x="${X}" y="${Y-10}" text-anchor="middle">${last[i].c}</text><text x="${X}" y="162" text-anchor="middle">${new Date(last[i].k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</text>`).join('')})()}</svg>`:'<p class="m">Save your first Friday to see the chart.</p>'}</div>
- <div class="card"><h3>Active members</h3><div class="donut" style="background:conic-gradient(#22a55a 0 ${pct}%,var(--line) 0)"><span>${pct}%</span></div><p class="m">${act} active, ${ina} inactive, ${n-act-ina} with no record</p></div>
- <div class="card"><h3>Leaders</h3>${rows(members.filter(x=>x.role),x=>x.role,'No leaders yet.')}</div></div>`;
+ const st=members.filter(x=>!isGrad(x)),n=st.length||1,weeks=fridays.slice(0,13).reverse();
+ const data=weeks.map(k=>{const m=meetings.find(y=>y.id===k)?.marks||{},c=v=>st.filter(x=>m[x.id]===v).length;return{k,p:c(true),e:c('E'),a:c(false)}});
+ const taken=data.filter(d=>d.p+d.e+d.a),sum=k=>taken.length?Math.round(taken.reduce((t,d)=>t+d[k],0)/(taken.length*n)*100):0;
+ const slip=st.map(x=>{let c=0;for(const m of meetings){if(!(x.id in m.marks))continue;if(m.marks[x.id]!==false)break;c++}return{x,c}}).filter(o=>o.c>=3).sort((a,b)=>b.c-a.c);
+ const card=(l,v,sub)=>`<div class="card kpi"><span>${l}</span><div class="num">${v}</div><span>${sub}</span></div>`;
+ $('#v').innerHTML=`<h2>Dashboard</h2><p class="m">${esc(both(iso(new Date())))}</p><div class="g">${card('Members',st.length,'studying on campus')}${card('Attendance, last 13 Fridays',sum('p')+'%',`P ${sum('p')}%, E ${sum('e')}%, A ${sum('a')}%`)}${card('Active members',st.filter(x=>stats(x.id).state==='Active').length,'present at half or more')}${card('Register','Open','<button data-go>Take this week’s attendance</button>')}</div>
+ <div class="card"><div class="head"><b>Who came</b><span class="key"><i class="p1"></i>Present <i class="e1"></i>Excused <i class="a1"></i>Absent</span></div><div class="scroll"><div class="stack">${data.map(d=>`<div><div class="bar" title="${d.p} present, ${d.e} excused, ${d.a} absent"><i class="a1" style="height:${d.a/n*100}%"></i><i class="e1" style="height:${d.e/n*100}%"></i><i class="p1" style="height:${d.p/n*100}%"></i></div>${new Date(d.k+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div>`).join('')}</div></div></div>
+ <div class="card"><small class="cap">Slipping</small>${slip.map(o=>`<div class="item" data-p="${esc(o.x.id)}"><div class="t">${esc(o.x.name)}</div><span class="bad">Missed the last ${o.c}</span></div>`).join('')||'<p class="m">Nobody has missed three Fridays in a row.</p>'}</div>`;
+ $('[data-go]').onclick=()=>{tab='att';date=fridays[0];draw()};
 }
 const tel=x=>x.phone?`<button data-tel="${esc(x.id)}"><i class="ti ti-phone" aria-hidden="true"></i> ${esc(x.phone)}</button>`:'';
 function pop(html){const d=document.createElement('dialog');d.innerHTML=html+'<button data-x>Cancel</button>';document.body.append(d);d.onclose=()=>d.remove();d.querySelector('[data-x]').onclick=()=>d.close();d.showModal();return d}
@@ -182,7 +195,7 @@ document.addEventListener('click',e=>{
 try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}
 let size=100;
 function zoom(step){size=Math.min(140,Math.max(85,size+step*10));document.documentElement.style.fontSize=size+'%';try{localStorage.setItem('size',size)}catch{}}
-try{size=+localStorage.getItem('size')||100;zoom(0);if(localStorage.getItem('mini')!=='')document.body.classList.add('mini')}catch{}
+try{size=+localStorage.getItem('size')||100;zoom(0);if(localStorage.getItem('mini')==='1')document.body.classList.add('mini')}catch{}
 setInterval(()=>{if(started&&!document.hidden){api().then(x=>{if(!x.auth)location.reload();else if(tab==='admins')drawAdmins()}).catch(()=>{})}},60000);
 async function drawAdmins(){
  let list;try{list=ok(await sb.from('admins').select('*').order('name'))}catch(e){return say(e.message)}
@@ -195,7 +208,7 @@ async function drawAdmins(){
 function profile(id){
  const x=members.find(y=>y.id===id);if(!x)return;const t=stats(id);
  const info=[['Phone',x.phone],['Email',x.email],['Telegram',x.telegram],['Department',x.dept===OTHER&&x.campus?x.campus:x.dept],['Year of study',level(x)],['Batch',x.batch&&x.batch+' E.C.'],['Graduation year',x.grad&&x.grad+' E.C.'],['Home town',x.hometown],['Attendance',t.state+(t.of?` (${t.n} of ${t.of})`:'')]].filter(i=>i[1]);
- const d=pop(`<div class="cover"></div><div class="body">${av(x)}<h2>${esc(x.name)}</h2>${x.role?`<p><b>${esc(x.role)}</b></p>`:''}<p class="m">${esc(x.bio)}</p><div>${tel(x)} ${acts(x)}</div><div class="info">${info.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div><div class="dots">${meetings.filter(m=>id in m.marks).slice(0,8).reverse().map(m=>`<span class="${m.marks[id]?'P':'A'}">${esc(parts(new Date(m.id+'T12:00')).month)} ${parts(new Date(m.id+'T12:00')).day} ${m.marks[id]?'✓':'✗'}</span>`).join('')}</div></div>`);
+ const d=pop(`<div class="cover"></div><div class="body">${av(x)}<h2>${esc(x.name)}</h2>${x.role?`<p><b>${esc(x.role)}</b></p>`:''}<p class="m">${esc(x.bio)}</p><div>${tel(x)} ${acts(x)}</div><div class="info">${info.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div><div class="dots">${meetings.filter(m=>id in m.marks).slice(0,8).reverse().map(m=>`<span class="${mark(m.marks[id])[0]}">${esc(parts(new Date(m.id+'T12:00')).month)} ${parts(new Date(m.id+'T12:00')).day} ${mark(m.marks[id])[1]}</span>`).join('')}</div></div>`);
  d.className='prof';d.querySelector('[data-x]').textContent='Close';
 }
 function drawSpon(){
@@ -213,19 +226,19 @@ function drawSpon(){
 }
 function drawMembers(){
  const m=members.find(x=>x.id===edit)||{};if(m.year)m.year=level(m);const sel=(k,label,list)=>`<label>${label}<select id="f_${k}">${opts(list,m[k],'Choose')}</select></label>`,txt=(k,label,type)=>`<label>${label}<input id="f_${k}" type="${type}" value="${esc(m[k])}"></label>`;
- $('#v').innerHTML=`<div class="head"><div><h2>Members</h2><span class="m">${members.length} member${members.length===1?'':'s'}</span></div><button id="new"><i class="ti ti-plus" aria-hidden="true"></i> Add member</button></div>
+ const st=members.filter(x=>!isGrad(x)),act=st.filter(x=>stats(x.id).state==='Active').length,pc=st.length?Math.round(act/st.length*100):0;
+ const kpi=(l,v,sub,w)=>`<div class="card kpi"><span>${l}</span><div class="num">${v}</div>${w===undefined?'':`<div class="prog"><i style="width:${w}%"></i></div>`}<span>${sub}</span></div>`;
+ $('#v').innerHTML=`<div class="head"><div><h2>Members</h2><span class="m">Everybody on Bible study.</span></div><button id="new" class="p"><i class="ti ti-plus" aria-hidden="true"></i> Add member</button></div><div class="g">${kpi('On Bible study',members.length,'graduates included')}${kpi('Active members',act,pc+'% of those studying',pc)}${kpi('Graduates',members.length-st.length,'on the call list')}${kpi('Leaders',members.filter(x=>x.role).length,'with a role')}</div>
  <div class="card" id="fm" ${adding||m.id?'':'hidden'}><h2>${m.id?'Edit member':'New member'}</h2><div class="big"><div id="prev">${av(m)}</div><label>Profile photo<input id="ph" type="file" accept="image/*"></label></div><div class="g">${txt('name','Full name','text')}${txt('email','Email','email')}${txt('telegram','Telegram username','text')}${txt('hometown','Home town','text')}${txt('bio','Short bio','text')}${txt('phone','Phone','tel')}${sel('dept','Department',[...depts,OTHER])}${txt('campus','Campus name (only for other campus)','text')}${sel('batch','Batch (entry year)',years)}${sel('year','Year of study',[...LEVELS,'Graduated'])}${sel('grad','Graduation year (does not mark as graduated)',years)}</div>
  <div class="row"><button class="p" id="save">${m.id?'Save changes':'Add member'}</button><button id="cancel">Cancel</button>${m.id?'<button id="del" class="bad">Delete member</button>':''}</div></div>
- <div class="card flat" id="list"></div>`;
+ <div class="card flat"><div class="filters"><label>Search<input id="q" type="search" placeholder="Name or phone" value="${esc(q)}"></label><label>Batch<select id="fb">${opts(years,'','Any')}</select></label><label>Year<select id="fy">${opts([...LEVELS,'Graduated'],'','Any')}</select></label><label>Department<select id="fd">${opts([...depts,OTHER],'','Any')}</select></label></div><div id="list"></div></div>`;
  const list=()=>{
-  const rest=members.filter(x=>!isGrad(x)),pick=l=>rest.filter(x=>l==='All'?true:l==='Year not set'?!LEVELS.includes(level(x)):level(x)===l);
-  const tabs=['All',...LEVELS,...(pick('Year not set').length?['Year not set']:[])],g=pick(sheet);
-  $('#list').innerHTML=`<div class="chips">${tabs.map(l=>`<button data-s="${l}" class="${l===sheet?'on':''}">${l.replace(' year','')} ${pick(l).length||''}</button>`).join('')}</div><table class="mt"><tr><th>Name</th><th>Department</th><th aria-label="Actions"></th></tr>${g.map(x=>`<tr><td><div class="who" data-p="${esc(x.id)}">${av(x)}<div>${esc(x.name)}<div>${tel(x)}</div></div></div></td><td>${esc(x.dept===OTHER&&x.campus?x.campus:x.dept)}<div class="m">${esc(level(x))}</div></td><td class="ac">${acts(x)}</td></tr>`).join('')||'<tr><td colspan="3" class="m">No members here yet. Press Add member.</td></tr>'}</table>`;
-  $('#list').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sheet=b.dataset.s;list()});
+  const B=$('#fb').value,Y=$('#fy').value,D=$('#fd').value,r=members.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q.toLowerCase())&&(!B||x.batch===B)&&(!Y||level(x)===Y)&&(!D||x.dept===D));
+  $('#list').innerHTML=`<div class="cap">${r.length} ${r.length===1?'person':'people'}</div><div class="scroll"><table class="mt"><tr>${['Person','Role','Batch','Year','Department','Phone',''].map(h=>`<th>${h}</th>`).join('')}</tr>${r.map(x=>`<tr><td><div class="who" data-p="${esc(x.id)}">${av(x)}<b>${esc(x.name)}</b></div></td><td>${x.role?`<span class="pill">${esc(x.role)}</span>`:''}</td><td>${esc(x.batch)}</td><td>${esc(level(x))}</td><td>${esc(x.dept===OTHER&&x.campus?x.campus:x.dept)}</td><td>${tel(x)}</td><td>${acts(x)}</td></tr>`).join('')||'<tr><td colspan="7" class="m">Nobody matches. Change the filters or add a member.</td></tr>'}</table></div>`;
  };
  $('#ph').onchange=async e=>{const f=e.target.files[0];if(f)try{$('#prev').innerHTML=av({photo:await shrink(f)})}catch{say('That picture could not be read. Try a JPG or PNG.')}};
  $('#new').onclick=()=>{edit=null;adding=true;draw()};
- list();
+ list();$('#q').oninput=e=>{q=e.target.value;list()};$('#fb').onchange=$('#fy').onchange=$('#fd').onchange=list;
  $('#save').onclick=()=>{
   const d={role:m.role||'',calls:{...m.calls},photo:m.photo||''};['name','phone','dept','campus','batch','year','grad','email','telegram','hometown','bio'].forEach(k=>d[k]=$('#f_'+k).value.trim());
   if(!d.name||!d.year||(!d.dept&&d.year!=='Freshman'))return say('Enter the name, year of study and department. Freshmen can skip the department.');
@@ -243,17 +256,12 @@ function drawLead(){
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const d=pop('<h3>Are you sure you want to remove this role?</h3><button class="p" data-ok>Yes, remove</button> ');d.querySelector('[data-ok]').onclick=()=>{d.close();set(b.dataset.r,'','Role removed.')}});
 }
 function drawAtt(){
- const saved=meetings.find(x=>x.id===date)?.marks||{};
- $('#v').innerHTML=`<div class="card"><div class="g"><label>Friday<select id="d">${fridays.map(k=>`<option value="${k}" ${k===date?'selected':''}>${both(k)}</option>`).join('')}</select></label><button class="p" id="sa">Save attendance</button></div><p class="m">Tick everyone who came. Active means present at half or more of the last 8 recorded Fridays.</p>
- ${members.map(x=>`<div class="item"><input type="checkbox" aria-label="${esc(x.name)}" data-id="${esc(x.id)}" ${saved[x.id]?'checked':''}>${av(x)}<div class="t">${esc(x.name)}<div class="m">${esc(x.dept)}</div></div></div>`).join('')}</div>`;
- const col=meetings.slice(0,8).reverse();
- $('#v').insertAdjacentHTML('beforeend',`<div class="card"><h3>Register, last 8 Fridays</h3><div class="scroll"><table><tr><th>Member</th>${col.map(m=>`<th>${short(m.id)}</th>`).join('')}</tr>${members.map(x=>`<tr><td>${esc(x.name)}</td>${col.map(m=>x.id in m.marks?(m.marks[x.id]?'<td class="P">Present</td>':'<td class="A">Absent</td>'):'<td></td>').join('')}</tr>`).join('')}</table></div></div>`);
+ const marks={...meetings.find(x=>x.id===date)?.marks},st=members.filter(x=>!isGrad(x)),col=meetings.slice(0,8).reverse();
+ $('#v').innerHTML=`<h2>Friday attendance</h2><div class="card"><div class="g"><label>Friday<select id="d">${fridays.map(k=>`<option value="${k}" ${k===date?'selected':''}>${both(k)}</option>`).join('')}</select></label><button class="p" id="sa">Save attendance</button></div>${st.map(x=>`<div class="item">${av(x)}<div class="t">${esc(x.name)}<div class="m">${esc(x.dept)}</div></div><span class="pea">${[true,'E',false].map(v=>`<button data-id="${esc(x.id)}" data-v="${mark(v)[0]}" class="${marks[x.id]===v?mark(v)[0]:''}">${mark(v)[1]}</button>`).join('')}</span></div>`).join('')||'<p class="m">Add members first.</p>'}</div>
+ <div class="card"><b>Register, last 8 Fridays</b><div class="scroll"><table><tr><th>Member</th>${col.map(m=>`<th>${short(m.id)}</th>`).join('')}</tr>${st.map(x=>`<tr><td>${esc(x.name)}</td>${col.map(m=>x.id in m.marks?`<td class="${mark(m.marks[x.id])[0]}">${mark(m.marks[x.id])[1]}</td>`:'<td></td>').join('')}</tr>`).join('')}</table></div></div>`;
  $('#d').onchange=e=>{date=e.target.value;drawAtt()};
- $('#sa').onclick=()=>{
-  if(!date||!members.length)return say('Choose a date and add members first.');
-  const marks={...saved};app.querySelectorAll('[data-id]').forEach(c=>marks[c.dataset.id]=c.checked);
-  run(()=>db.doc('meetings/'+date).set({marks}),'Attendance saved.');
- };
+ $('#v').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{marks[b.dataset.id]={P:true,E:'E',A:false}[b.dataset.v];b.parentNode.querySelectorAll('button').forEach(o=>o.className=o===b?b.dataset.v:'')});
+ $('#sa').onclick=()=>run(()=>db.doc('meetings/'+date).set({marks}),'Attendance saved.');
 }
 function drawSet(){
  $('#v').innerHTML=`<div class="card"><h2>Login</h2><div class="g"><input id="nu" readonly aria-label="New username" value="${esc(state.user)}"><input id="op" type="password" placeholder="Current password"><input id="np" type="password" placeholder="New password"><button class="p" id="ch">Change login</button></div></div><div class="card"><h2>Departments</h2><p class="m">${depts.map(esc).join(', ')}</p><div class="g"><input id="nd" placeholder="New department" aria-label="New department"><button id="ad">Add department</button></div></div>`;
